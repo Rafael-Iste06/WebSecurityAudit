@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommandations de sécurité (côté serveur)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Recommandations de sécurité (côté serveur)</h1>
+        <p>Voici des recommandations pour améliorer la sécurité de votre site web, en fonction des problèmes rencontrés :</p>
+
+        <h2>1. Strict-Transport-Security</h2>
+        <p>Ce header indique au navigateur d'utiliser exclusivement des connexions sécurisées (HTTPS) pour ce site. Pour l'ajouter :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set Strict-Transport-Security "max-age=31536000;
+        includeSubDomains; preload"
+        </code>
+        </pre>
+
+        <h2>2. Content-Security-Policy</h2>
+        <p>Ce header permet de définir des règles de sécurité sur ce qui peut être chargé sur votre site (scripts, images, etc.). Exemple :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set Content-Security-Policy "default-src 'self';
+        script-src 'self' 'https://trusted-cdn.com';"
+        </code>
+        </pre>
+
+        <h2>3. X-Content-Type-Options</h2>
+        <p>Ce header empêche les navigateurs d'interpréter des fichiers avec un type MIME non attendu. Pour l'ajouter :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set X-Content-Type-Options "nosniff"
+        </code>
+        </pre>
+
+        <h2>4. X-XSS-Protection</h2>
+        <p>Ce header active la protection contre les attaques Cross-Site Scripting (XSS) dans les navigateurs compatibles :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set X-XSS-Protection "1;
+        mode=block"
+        </code>
+        </pre>
+
+        <h2>5. X-Frame-Options</h2>
+        <p>Ce header empêche l'encapsulation de votre site dans un iframe, protégeant ainsi contre les attaques de type "clickjacking" :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set X-Frame-Options "DENY"
+        </code>
+        </pre>
+
+        <h2>6. Referrer-Policy</h2>
+        <p>Ce header contrôle la quantité d'informations de référent envoyées lors de la navigation. Exemple :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set Referrer-Policy "no-referrer"
+        </code>
+        </pre>
+
+        <h2>7. Feature-Policy</h2>
+        <p>Ce header permet de limiter les fonctionnalités disponibles sur votre site (comme l'accès à la caméra, à la géolocalisation, etc.). Exemple :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set Feature-Policy "geolocation 'none';
+        microphone 'none'"
+        </code>
+        </pre>
+
+        <h2>8. Permissions-Policy</h2>
+        <p>Ce header permet de définir des politiques concernant l'accès aux fonctionnalités de votre site :</p>
+        <pre>
+        <code>
+        # Exemple pour un serveur Apache:
+        Header always set Permissions-Policy "geolocation=(self), microphone=()"
+        </code>
+        </pre>
+
+        <a href="/">Retour à l'outil de vérification</a>
+    </div>
+</body>
+</html>

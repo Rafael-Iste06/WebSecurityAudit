@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification de la sécurité des sites web (côté serveur)</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vérification de la sécurité des sites web (côté serveur)</h1>
+        <form action="/check" method="POST">
+            <label for="url">Entrez l'URL du site web :</label>
+            <input type="text" id="url" name="url" required>
+            <button type="submit">Vérifier</button>
+        </form>
+
+        {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+        
+        {% if url %}
+        <div class="result">
+            <h2>Résultat pour : {{ url }}</h2>
+            <p><strong>État de sécurité :</strong> {{ result }}</p>
+            <p><strong>Problèmes de sécurité :</strong><br>{{ missing_info|safe }}</p>
+        </div>
+        {% endif %}
+        
+        <footer class="mt-4 text-center">
+            <p><a href="{{ url_for('recommendations', missing_info=security_problems) }}" target="_blank" class="btn btn-info">Voir les recommandations de sécurité</a></p>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+
